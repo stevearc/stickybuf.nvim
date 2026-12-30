@@ -29,7 +29,8 @@ local function open_in_best_window(bufnr)
 end
 
 local function _on_buf_enter(bufnr)
-  if util.is_empty_buffer(bufnr) then
+  -- Only ignore unnamed placeholders. Empty files still need to be routed.
+  if util.is_empty_buffer(bufnr) and vim.api.nvim_buf_get_name(bufnr) == "" then
     return
   end
   local sticky_conf = vim.w.sticky_win
